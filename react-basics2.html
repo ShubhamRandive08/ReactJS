@@ -1,0 +1,33 @@
+<!-- // In that file we need to solve the question of the display the elements bunch of elements on the webpage -->
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>React@Application</title>
+</head>
+
+<body>
+    <div class="js-container"></div> <!-- This is the container -->
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+        const container = document.querySelector(".js-container");
+        const div = (
+            <div>
+                <button>Submit</button>
+                <br></br>
+                <input type="text" name="" id=""></input>
+                <p>This is para</p>    
+            </div>
+        )
+
+        ReactDOM.createRoot(container).render(div)
+    </script>
+
+</body>
+
+</html>

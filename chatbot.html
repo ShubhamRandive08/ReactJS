@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>React Basics</title>
+</head>
+
+<body>
+  <div class="js-container"></div>
+
+  <script src="https://unpkg.com/supersimpledev/react.js"></script>
+  <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+  <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+  <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+  <script type="text/babel">
+    function ChatInput() {
+      return (
+        <>
+          <input type="text" placeholder='Send a message to Chatbot' size='30' />
+          <button>Send</button>
+        </>
+      );
+    }
+
+    function ChatMessage({ message, sender }) { // const {message, sender} = props
+      // const {message, sender} = props // const msg = props.message; const sender = props.sender this is called destructuring
+
+      /*if (sender === 'robot') {
+        return (
+          <div>
+            <img src="img/robot.png" width='35' alt="" />
+            {message}
+          </div>
+        )
+      } else {
+        return (
+          <div>
+            {message}
+            <img src="img/user.png" width='35' alt="" />
+          </div>
+        )
+      }*/
+
+      // Above code shortcut code is follow :
+      return (
+        <div>
+          {sender == 'robot' && <img src="img/robot.png" width='35' alt="" />}
+          {message}
+          {sender == 'user' && <img src="img/user.png" width='35' alt="" />}
+        </div>
+      );
+    }
+
+    function ChatMessages() {
+      const chatMessages = [{
+        message: 'Hello Chatbot',
+        sender: 'user',
+        id: 'id1'
+      },
+      {
+        message: 'Hello! How can I help you?',
+        sender: 'robot',
+        id: 'id2'
+      },
+      {
+        message: 'Can you get me todays date?',
+        sender: 'user',
+        id: 'id3'
+      },
+      {
+        message: `{Today is ${dayjs().format('MMMM DD')}}`,
+        sender: 'robot',
+        id: 'id4'
+      },
+      {
+        message: 'How about a flip a coin?',
+        sender: 'user',
+        id: 'id5'
+      }, {
+        message: 'Sure! You got tails.',
+        sender: 'robot',
+        id: 'id6'
+      }]
+
+      return (
+        <>
+          {chatMessages.map((chat) => {
+            return (
+              <ChatMessage 
+                message = {chat.message}
+                sender = {chat.sender}
+                key = {chat.id}
+              />
+            )
+          })}
+        
+        </>
+      )
+    }
+
+    function App() {
+      return (
+        // {ChatInput()} - This is the replacement of <ChatInput /> this.
+        <>
+          <ChatInput />
+          <ChatMessages />
+        </>
+      )
+    }
+
+    // const app = (
+
+    // )
+
+    ReactDOM.createRoot(document.querySelector('.js-container')).render(<App />)
+  </script>
+</body>
+
+</html>

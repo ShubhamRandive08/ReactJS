@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Exercies 1</title>
+</head>
+
+<body>
+    <!-- Q1. Using React, display a button on the website with the text "Good Job" in side the button -->
+    <div class="js-container"></div> <!-- This is the container -->
+    <div class="js-container2"></div> <!-- This is the container -->
+    <div class="js-container3"></div> <!-- This is the container -->
+    <!-- This following files are nessasary for the set up react js -->
+
+    <!-- Varibale for the paragraph element -->
+    <p class="js-para"></p>
+
+    <div class="productShipping"></div>
+
+    <p class="date"></p>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <script type="text/babel">
+        const container = document.querySelector('.js-container'); // This code indicates the target the HTML elements with the help of the class name
+        const btn = <button>Good Job!</button> // This is the button 
+
+        // Function for the create the render elements
+        // function render(renderElement, data) {
+        //     ReactDOM.createrender(renderElement).render(data);
+        // }
+
+        const render = (renderElement, component) =>
+            ReactDOM.createRoot(renderElement).render(component);
+        ReactDOM.createRoot(container).render(btn); // Set up react js here
+        
+
+        // <!-- Q2. Using React, display a paragraph wiht the text "My name is Shubham" using React -->
+        const container2 = document.querySelector('.js-container2');
+        const para = <p>My name is Shubham</p>
+
+        render(container2, para);
+
+        // <!-- Q3. Create the design on the reight and display it on the website using React -->
+
+        const constainer3 = document.querySelector('.js-container3');
+        const div = (
+            <div>
+                <p>Cottan stock</p>
+                <p>Price : $0</p>
+                <button>Add To Card</button>
+            </div>
+        )
+
+        render(constainer3, div);
+
+
+        // You but one pack of socks for 10rs and 21 shirts for 8rs each. Using JS, calculate the total cost of this order save it in a varibale named productConst and idsplay it in the console
+        let socks = 10;
+        let shirts = 16;
+
+        let productCost = socks + shirts;
+
+        console.log(productCost);
+
+        // Continuing form id, insert the productCost variable into a paragraph element, create the design below and idsplay it on the website producCost 
+        let productCostOrg = 10;
+        const vari = document.querySelector('.js-para');
+        vari.innerHTML = `productCost : ${productCostOrg}`;
+
+        // Continuing from 1e, lets pertend the shipping cost is 5rs . Save this in a varibale named shipping,Cost, clacualte the toal cost using JS (productCost + SheppingCost) and isplay the result on the websites.
+        let productCost3 = 10;
+        let shippingCost = 20;
+
+        let totalCost = productCost3 + shippingCost;
+        const div1 = (
+            <div>
+                <p>Product Cost : {productCost3}</p>
+                <p>Shipping Cost : {shippingCost}</p>
+                <p>Total Cost : {totalCost}</p>
+            </div>
+        );
+        const productShippingVariable = document.querySelector('.productShipping');
+        render(productShippingVariable,div1);
+
+        //Q. We're going to load the DayJS external library on the webiste (DayJS is and external lobrary that helps us work with dates easier).
+        // TO load dayJS, create a <script> above you code, and load the URL :
+            // https://unpkg.com/supersimpledev/dayjs.js
+        // After DayJS is loaded, use the code : dayjs().format('MMMM D') to get the current date. Display this result in the console.
+
+            console.log(dayjs().format('MMMM D'))
+
+        // Continuing from above question, insert the date in a paragraph element, and display it on the website in this format : Today is August 28 ex.
+        render(document.querySelector('.date'),dayjs().format('MMMM DD'))
+        render(document.querySelector('.date'), dayjs().format('HH:mm:ss'))
+
+        // We'll create a clock. Continue from exercise previous question and od these steps : 
+            // First, instead of doing ReactDOM.createRoot(...).render(...);
+            // Save the root in a varibale const root = ReactDOM.createRoot(...); and thendo root.render(...);
+            // Use the JS code : setIntervar(() => {...}, 1000)
+            // replace ... wiht some code and it will run this code every second).
+            // inside setInterval, display the current time on the website using root.render(...);
+            // ( setInterval will run this code every second and this will create a clock)
+            const root = ReactDOM.createRoot(document.querySelector('.date'));
+            setInterval(()=> {
+                root.render(dayjs().format('HH:mm:ss'))
+            }, 1000)
+    </script>
+</body>
+
+</html>

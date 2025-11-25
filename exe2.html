@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+
+<head>
+    <title>Exercises 2</title>
+
+</head>
+
+<body>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <div class="js-container"></div>
+
+    <script type="text/babel">
+        //Q1. Create an <App> component that returns paragraph with the text : "Hello, welocme to my webiste" inside then render thist <App>
+        /*const para = document.querySelector('.js-container');
+
+        function ShowMessage({ message }) {
+            return (
+                <>
+                    {message}
+                </>
+            )
+        }
+
+        function App() {
+            return (
+                <>
+                    <ShowMessage message='Hello, Welcome to my website'/>
+                </>
+            )
+        }
+
+        ReactDOM.createRoot(para).render(<App />)*/
+
+        // Q2. Continuing from 1, in the <App> components, add two buttons after the paragraph, "login" and "sign up" 
+        // Use fragment to group them together 
+        // Use () to write the JSX on multiple lines
+
+        // function ShowMessageWithButton({message}){
+        //     return (
+        //         <div>
+        //             {message}<br/>
+        //             <button>Login</button>
+        //             <button>Sign Up</button>
+        //         </div>
+        //     )
+        // }
+
+        // function App(){
+        //     return (
+        //         <>
+        //             <ShowMessageWithButton message='Hello, Welcome to my webiste'/>
+        //         </>
+        //     )
+        // }
+
+        // ReactDOM.createRoot(document.querySelector('.js-container')).render(<App/>)
+
+        // Q3. Lets say we're creating an e-commance app, and one of the products is socks. Create an <App> component oand display the details on the right one the website
+        // function ShowDetails({prductName, price}){
+        //     return (
+        //         <>
+        //             <p>{prductName}</p>
+        //             <p>Price : {price}</p>
+        //             <button>Add to Card</button>
+        //         </>
+        //     )
+        // }
+
+        // function App(){
+        //     return (
+        //         <>
+        //             <ShowDetails prductName = 'Cotton Socks' price='$10.90' />
+        //         </>
+        //     )
+        // }
+        // ReactDOM.createRoot(document.querySelector('.js-container')).render(<App />)
+
+        // Q4. Display 2 more products on the website : tennis bals and a t-shirt. Instand of duplicating the code, create <ProductDetails> components and use props to make it reusable. Then, display 3 <ProductDetails> on the webiste for the socks, tennis balls, and t shiits.
+        // function ProductDetails({productName, productPrice}){
+        //     return (
+        //         <>
+        //             {productName}
+        //             {productPrice}
+        //             <button>Add To Card</button>
+        //         </>
+        //     )
+        // }
+
+        // function App(){
+        //     return (
+        //         <>
+        //             <ProductDetails productName='Cottan Socks' productPrice='40'/>
+        //             <ProductDetails productName='Tennis Ball' productPrice='80'/>
+        //             <ProductDetails productName='T Shirt' productPrice='300'/>
+        //         </>
+        //     )
+        // }
+
+        // ReactDOM.createRoot(document.querySelector('.js-container')).render(<App />)
+
+        // Q5. Continuing from 4, some products can have a discount . Add a prop to <ProductDetails> called discountPrice. If discountPrice exists, display if under the original price. - Give the socks product a discount price of 5.45
+        // function ProductDetails({productName, productPrice, discountPrice}){
+        //     return (
+        //         <>
+        //             <p>{productName}</p>
+        //             <p>Price : {productPrice}</p>
+        //             <p>Discount Price : {discountPrice}</p>
+        //             <button>Add To card</button>
+        //         </>
+        //     )
+        // }
+
+        // function App(){
+        //     return (
+        //         <>
+        //             <ProductDetails productName='Cottan Socks' productPrice='100' discountPrice='5.45'/>
+        //         </>
+        //     )
+        // }
+
+        // Q6. If a product has a discount price also cross out the original price. - To cross out text, surround it with the element. <del> ... </del> - Don't cross out the original price if there's no discount. To check if discountPrice does no discount. To check if discountPrice does not exits, use !descountPrice - There are several ways to do this exercise. As long as you get the final Result, you are good.
+        function ProductDetails({ productName, productPrice, discountPrice }) {
+            return (
+                <>
+                    <p>{productName}</p>
+
+                    {parseInt(discountPrice) > 0 ? (
+                        <>
+                            <del>Product Price : {productPrice}</del>
+                            <p>With Discount Rate : {discountPrice}</p>
+                        </>
+                    ) : (
+                        <p>{productPrice}</p>
+                    )}
+
+                    <button>Add To Cart</button>
+                </>
+            );
+        }
+
+
+        function App() {
+            return (
+                <>
+                    <ProductDetails productName='Cotton Socks' productPrice='90' discountPrice='60' />
+                </>
+            )
+        }
+
+
+        ReactDOM.createRoot(document.querySelector('.js-container')).render(<App />)
+    </script>
+</body>
+
+</html>

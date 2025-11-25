@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      const button = <button>Submit</button>
+      const paragraph = <p>This is the paragraph</p>;
+
+      const div = ( // We can also add the round brakets () for the looking good structure of the website
+        <div>
+          <button>Submit</button>
+          <p>This is the paragraph</p>
+        </div>
+      );
+
+      const container = document.querySelector('.js-container');
+      // ReactDOM.createRoot(container).render('React With Shubham'); // Create the react root for the concurrent feature.
+      // ReactDOM.createRoot(container).render(paragraph);
+      ReactDOM.createRoot(container).render(div);
+    </script>
+  </body>
+</html>
